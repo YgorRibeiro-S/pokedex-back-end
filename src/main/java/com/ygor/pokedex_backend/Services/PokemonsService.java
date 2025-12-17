@@ -5,6 +5,7 @@ import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import com.ygor.pokedex_backend.Dto.DadosCadastroPokemons;
 import com.ygor.pokedex_backend.Entity.Pokemons;
 import com.ygor.pokedex_backend.Repository.PokemonsRepository;
 
@@ -25,6 +26,11 @@ public class PokemonsService {
 	        .orElseThrow(() -> new RuntimeException("Pokémon não encontrado com id: " + id));
 	}
 
+	public Pokemons cadastrar(DadosCadastroPokemons dados) {
+		var pokemon = new Pokemons(dados);
+		repository.save(pokemon);
+		return pokemon;
+	}
 	
 }
 

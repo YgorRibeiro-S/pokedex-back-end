@@ -1,5 +1,7 @@
 package com.ygor.pokedex_backend.Entity;
 
+import com.ygor.pokedex_backend.Dto.DadosCadastroPokemons;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -20,6 +22,12 @@ import lombok.Setter;
 @EqualsAndHashCode(of = "id")
 public class Pokemons {
 	
+	public Pokemons(DadosCadastroPokemons dados) {
+		this.nome = dados.nome();
+	    this.tipo = dados.tipo();
+	    this.imagem = dados.imagem();
+	}
+	
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
@@ -38,6 +46,15 @@ public class Pokemons {
 	    this.imagem = imagem;
 	}
 
+	
+	public long getId() {
+		return id;
+	}
+
+	public void setId(long id) {
+		this.id = id;
+	}
+	
 	public String getNome() {
 		return nome; 
 	}
